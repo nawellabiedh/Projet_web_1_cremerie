@@ -1,0 +1,85 @@
+{# ------- Nav desktop ------- #}
+
+<nav{% if user %} class="nav-authenticated" {% endif %}>
+	{% if user %}
+	<ul class="nav-links">
+		<li><a href="{{ base }}/shops/favorites">Mes favoris</a></li>
+		<li><a href="{{ base }}/shops/create">Ajouter une crèmerie</a></li>
+		<li><a href="{{ base }}/shops/owned">Mes crèmeries</a></li>
+	</ul>
+
+	<a href="{{ base }}/" class="logo-light"><img src="{{ asset }}/img/logo-light.svg" alt="Cône"></a>
+	<a href="{{ base }}/" class="logo-dark"><img src="{{ asset }}/img/logo-dark.svg" alt="Cône"></a>
+
+	<ul class="nav-account theme-slot">
+		<li class="btn"><a href="{{ base }}/account">Compte</a></li>
+		<li class="btn">
+			<form method="post" action="{{ base }}/logout">
+				<button type="submit">Se déconnecter</button>
+			</form>
+		</li>
+		<li>
+			<button type="button" class="theme-toggle" aria-pressed="false">
+				<img src="{{ asset }}/img/moon-icon.svg" alt="">
+			</button>
+		</li>
+	</ul>
+	{% else %}
+	<a href="{{ base }}/" class="logo-light"><img src="{{ asset }}/img/logo-light.svg" alt="Cône"></a>
+	<a href="{{ base }}/" class="logo-dark"><img src="{{ asset }}/img/logo-dark.svg" alt="Cône"></a>
+
+	<ul class="nav-account theme-slot">
+		<li class="btn"><a href="{{ base }}/login">Se connecter</a></li>
+		<li class="btn"><a href="{{ base }}/register">Créer un compte</a></li>
+		<li>
+			<button type="button" class="theme-mode theme-toggle" aria-pressed="false">
+				<img src="{{ asset }}/img/moon-icon.svg" alt="" class="icon-moon">
+				<img src="{{ asset }}/img/sun-icon.svg" alt="" class="icon-sun">
+			</button>
+		</li>
+	</ul>
+	{% endif %}
+	</nav>
+
+	{# ------- Nav mobile ------- #}
+
+	<nav class="mobile{% if user %} nav-authenticated{% endif %}">
+			<input type="checkbox" id="nav-toggle" class="nav-toggle-input">
+			<label for="nav-toggle" class="nav-toggle" aria-label="Ouvrir le menu">
+				<img src="{{ asset }}/img/menu-burger-light.svg" alt="" class="menu-burger-light">
+				<img src="{{ asset }}/img/menu-burger-dark.svg" alt="" class="menu-burger-dark">
+				<img src="{{ asset }}/img/close-icon.svg" alt="" class="close-icon">
+			</label>
+
+			<a href="{{ base }}/" class="logo-light"><img src="{{ asset }}/img/logo-light.svg" alt="Cône"></a>
+			<a href="{{ base }}/" class="logo-dark"><img src="{{ asset }}/img/logo-dark.svg" alt="Cône"></a>
+
+			<div class="theme-slot">
+				<button type="button" class="theme-toggle" aria-pressed="false">
+					<img src="{{ asset }}/img/moon-icon.svg" alt="">
+				</button>
+			</div>
+
+			<div class="mobile-menu">
+				{% if user %}
+				<ul class="nav-links">
+					<li><a href="{{ base }}/shops/favorites">Mes favoris</a></li>
+					<li><a href="{{ base }}/shops/create">Ajouter une crèmerie</a></li>
+					<li><a href="{{ base }}/shops/owned">Mes crèmeries</a></li>
+				</ul>
+				<ul class="nav-account">
+					<li class="btn"><a href="{{ base }}/account">Compte</a></li>
+					<li class="btn">
+						<form method="post" action="{{ base }}/logout">
+							<button type="submit">Se déconnecter</button>
+						</form>
+					</li>
+				</ul>
+				{% else %}
+				<ul class="nav-account">
+					<li class="btn"><a href="{{ base }}/login">Se connecter</a></li>
+					<li class="btn"><a href="{{ base }}/register">Créer un compte</a></li>
+				</ul>
+				{% endif %}
+			</div>
+	</nav>
