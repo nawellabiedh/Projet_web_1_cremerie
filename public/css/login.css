@@ -6,7 +6,9 @@
     border-radius: 2rem;
     border: 2px solid var(--strawberry);
     font-size: 1rem;
+    margin-left:1rem;
 }
+
 
 .login-form__field {
     display: flex;
@@ -20,10 +22,16 @@
     font-size: 1.5rem;
     display: block;
     flex-basis: 100%;
-    padding-block:2rem 1rem;
+    padding-block: 2rem 1rem;
 }
 
 .login-form__input {
+    flex: 1;
+    min-width: 0;
+}
+.login-form__field password-toggle,
+.register-form__field password-toggle {
+    display: flex;
     flex: 1;
     min-width: 0;
 }
@@ -44,11 +52,11 @@ main:has(.login-form) {
     background: url("../img/cone-light.png") right 20% bottom / auto 90% no-repeat;
 }
 
-.container{
+.container {
     background-color: var(--default-form-light);
     max-width: 500px;
     padding: 1rem;
-    border:  2px solid var(--strawberry);
+    border: 2px solid var(--strawberry);
     border-radius: 2rem;
     margin: 1rem auto;
 }
@@ -63,7 +71,7 @@ main:has(.login-form) {
 /* Handles the light/dark mode changes */
 body.dark .login-form {
     background-color: var(--default-form-dark);
-    border: 2px solid var(--bubble-gum);  
+    border: 2px solid var(--bubble-gum);
 }
 
 
@@ -73,13 +81,13 @@ body.dark .login-form__submit {
     color: var(--french-vanilla);
 }
 
- body.dark main:has(.login-form) {
+body.dark main:has(.login-form) {
     background: url("../img/cone-dark.png") right 20% bottom / auto 90% no-repeat;
 }
 
 body.dark .container {
     background-color: var(--default-form-dark);
-    border:  2px solid var(--strawberry);
+    border: 2px solid var(--strawberry);
 }
 
 
@@ -87,6 +95,7 @@ body.dark .container {
     VERSION Tablette
 -------------------------------------------------- */
 @media screen and (max-width: 1100px) {
+
     main:has(.login-form),
     body.dark main:has(.login-form) {
         background-image: none;
@@ -98,9 +107,9 @@ body.dark .container {
     VERSION MOBILE 
 -------------------------------------------------- */
 @media screen and (max-width: 850px) {
-    .container{
-    margin: 1.5rem auto;
-    padding: 0.5rem;
+    .container {
+        margin: 1.5rem auto;
+        padding: 0.5rem;
     }
 
     .container__messages {
@@ -113,7 +122,7 @@ body.dark .container {
 
     .login-form__label {
         font-size: 1rem;
-        padding-block:1.5rem 0;
+        padding-block: 1.5rem 0;
     }
 
     .login-form__submit {
@@ -123,4 +132,3 @@ body.dark .container {
     }
 
 }
-

@@ -86,7 +86,23 @@ nav.nav-authenticated .nav-account {
     text-decoration: none;
     color: var(--french-vanilla);
 } 
+/* Même dimensions que le bouton Se connecter du formulaire */
+.base_header .nav-account .btn {
+    padding: 8px 16px;
+    min-height: 32px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
+.base_header .nav-account .btn a {
+    display: block;
+	padding-top: 0.2rem;
+    font-size: 20px;
+    line-height: 1;
+    white-space: nowrap;
+}
 .nav-account button {
     background-color: var(--chocolat-milk);
     color: var(--french-vanilla);

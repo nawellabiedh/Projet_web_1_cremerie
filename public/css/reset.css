@@ -135,12 +135,12 @@ table {
 }
 
 button {
-	appearance: none;
-	-webkit-appearance: none;
-	border: none;
-	margin: 0;
-	padding: 0;
-	font: inherit;
-	background: none;
-	cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    margin: 0;
+    padding: 0;
+    font: inherit;
+    background: none;
+    cursor: pointer;
 }

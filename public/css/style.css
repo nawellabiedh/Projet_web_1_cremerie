@@ -7,10 +7,11 @@
 @import "filtre.css";
 @import "login.css";
 @import "register.css";
-@import "shop-details.css"; 
+@import "shop-details.css";
 @import "formulaire.css";
 @import "user.css";
 @import "avis.css";
+
 
 
 
@@ -38,6 +39,8 @@ body {
 h1 {
     font-family: var(--font-title);
     font-size: 48px;
+    margin-left: 1rem;
+   
 }
 
 h2 {
@@ -72,13 +75,13 @@ body.dark .btn {
 }
 
 
-.form__toggle{
+.form__toggle {
     background: url("../img/visibility-on.svg") center / 2rem no-repeat;
     background-color: var(--chocolat-milk);
     color: var(--default-color);
-    padding: 1.6rem  2rem;
+    padding: 1.6rem 2rem;
     margin-left: 1rem;
-    border-radius: 2rem;   
+    border-radius: 2rem;
 }
 
 .form__toggle--visible {
@@ -93,14 +96,14 @@ input:not([type="checkbox"], [type="radio"]),
 select,
 textarea,
 .description-list_detail {
-	border-radius: 2rem;
-	padding: 1rem 1.5rem;
+    border-radius: 2rem;
+    padding: 1rem 1.5rem;
     font-size: 1rem;
-	font: inherit;
-	background-color: var(--french-vanilla);
+    font: inherit;
+    background-color: var(--french-vanilla);
     border: 2px solid var(--strawberry);
     box-shadow: var(--pink-shadow);
-	color: #000;
+    color: #000;
 }
 
 

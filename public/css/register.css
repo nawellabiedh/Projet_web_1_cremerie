@@ -10,7 +10,7 @@
 
 .register-form__field {
     display: flex;
-    flex-wrap: wrap; 
+    flex-wrap: wrap;
     align-items: center;
 }
 
@@ -29,7 +29,13 @@
 .register-form__input {
     flex: 1;
     min-width: 0;
-    
+
+}
+.register-form__field password-toggle {
+    display: flex;
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
 }
 
 .register-form__submit {
@@ -65,7 +71,8 @@ body.dark main:has(.register-form) {
 
 .register-form__error,
 .password-feedback {
-    flex-basis: 100%; /* Force le paragraphe à prendre toute la largeur disponible */
+    flex-basis: 100%;
+    /* Force le paragraphe à prendre toute la largeur disponible */
     margin-top: 0.5rem;
     font-size: 0.95rem;
     font-weight: 600;
@@ -76,6 +83,7 @@ body.dark main:has(.register-form) {
     VERSION TABLETTE
 -------------------------------------------------- */
 @media screen and (max-width: 1100px) {
+
     main:has(.register-form),
     body.dark main:has(.register-form) {
         background-image: none;
@@ -92,7 +100,7 @@ body.dark main:has(.register-form) {
 
     .register-form__label {
         font-size: 1rem;
-        padding-block:1.5rem 0.5rem;
+        padding-block: 1.5rem 0.5rem;
     }
 
     .register-form__submit {
@@ -100,7 +108,7 @@ body.dark main:has(.register-form) {
         width: 100%;
         padding-block: 1rem;
     }
-    
+
     .register-form__hint {
         font-size: 0.8rem;
     }
