@@ -4,7 +4,9 @@ namespace App\Models;
 
 class User extends CRUD
 {
-    protected string $table = 'users';
+    protected $table = 'users';
+    protected $primaryKey = 'id';
+    protected $fillable = ['first_name', 'last_name', 'email', 'password_hash', 'role', 'created_at', 'users_id'];
 
     /**
      * Retourne un compte à partir de son courriel,
