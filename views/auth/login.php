@@ -1,7 +1,8 @@
 {{ include('layouts/header.php', {title: 'Se connecter'}) }}
 
 {% block scripts %}
-    <script type="module" src="{{ asset }}/js/PasswordToggle.js"></script>
+<script type="module" src="{{ asset }}/js/PasswordToggle.js"></script>
+<script type="module" src="{{ asset }}/js/password.js"></script>
 {% endblock %}
 
 <h1>Se connecter</h1>

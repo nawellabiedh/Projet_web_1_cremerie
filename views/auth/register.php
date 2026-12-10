@@ -2,7 +2,9 @@
 
 {% block scripts %}
 <script type="module" src="{{ asset }}/js/PasswordToggle.js"></script>
+<script type="module" src="{{ asset }}/js/password.js"></script>
 {% endblock %}
+
 
 <h1>Créer un compte</h1>
 
