@@ -32,4 +32,7 @@ Route::post('/account/delete', 'AccountController@delete');
 Route::get('/account/orders', 'OrderController@index');
 Route::get('/account/order', 'OrderController@show');
 
+// Api de ville
+Route::post('/api/cities', 'Api\CityApiController@index');
+
 Route::dispatch();

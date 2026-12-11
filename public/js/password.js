@@ -9,7 +9,7 @@ function main() {
   if (passwordEl === null || hintEl === null) {
     return;
   }
-  
+
   const fieldEl = passwordEl.closest(".register-form__field");
   if (fieldEl === null) {
     return;
@@ -24,15 +24,15 @@ function main() {
   }
 
   fieldEl.appendChild(feedbackEl);
-  
+
   passwordEl.addEventListener("input", async () => {
     const password = passwordEl.value;
-    
-    if (password === "") { 
+
+    if (password === "") {
       feedbackEl.textContent = "";
       return;
     }
-    
+
     try {
       await checkPassword(password);
       feedbackEl.textContent = "Mot de passe valide";
@@ -42,7 +42,8 @@ function main() {
           feedbackEl.textContent = error.message;
           break;
         case error instanceof RequestError:
-          feedbackEl.textContent = "Vérification indisponible. Vous pouvez quand même soumettre le formulaire.";
+          feedbackEl.textContent =
+            "Vérification indisponible. Vous pouvez quand même soumettre le formulaire.";
           console.error(error);
           break;
         default:
@@ -74,8 +75,9 @@ function createFeedbackElement() {
 async function checkPassword(password) {
   let response;
   try {
+    // TEMPORAIRE
     const url = new URL(
-      "/api/account/password/validate",
+      "/projet_cremerie/api/account/password/validate",
       window.location.origin,
     );
     response = await fetch(url, {
@@ -98,7 +100,7 @@ async function checkPassword(password) {
       throw new RequestError("Le serveur n'a pas retourné un JSON valide.");
     }
     if (data && data.field_errors && data.field_errors.password) {
-      throw new ValidationError(data.field_errors.password); 
+      throw new ValidationError(data.field_errors.password);
     }
   }
 
