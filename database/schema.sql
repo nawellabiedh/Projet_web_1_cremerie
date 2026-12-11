@@ -58,7 +58,7 @@ CREATE TABLE shops (
     updated_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
                          ON UPDATE CURRENT_TIMESTAMP,
     CONSTRAINT fk_shops_owner
-        FOREIGN KEY (owner_id) REFERENCES users(id) ON DELETE CASCADE,
+        FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
     CONSTRAINT fk_shops_city
         FOREIGN KEY (city_id) REFERENCES cities(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -127,4 +127,60 @@ CREATE TABLE order_items (
     CONSTRAINT fk_items_product
         FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+-- =====================================================================
+--  Ajout des catégories de crèmeries
+--  À exécuter une seule fois sur la base « cremerie » déjà en place.
+--  Le script ne touche à aucune donnée existante.
+-- =====================================================================
 
+USE cremerie;
+
+-- ---------------------------------------------------------------------
+--  Table de référence : la liste des catégories possibles.
+--  Elle existe pour elle-même : les filtres de la page d'accueil et les
+--  cases du formulaire la lisent, même quand aucune crèmerie n'est encore
+--  rattachée à une catégorie.
+-- ---------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS categories (
+    name VARCHAR(50) NOT NULL,
+    PRIMARY KEY (name)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT IGNORE INTO categories (name) VALUES
+('Crème glacée'),
+('Gelato'),
+('Granita'),
+('Kulfi'),
+('Molle'),
+('Paletas'),
+('Roulée'),
+('Sans gluten'),
+('Sans noix'),
+('Sans produits laitiers'),
+('Sorbet'),
+('Végane'),
+('Yogourt glacé');
+
+-- ---------------------------------------------------------------------
+--  Table de liaison : quelles catégories chaque crèmerie propose.
+--  Clé primaire composée (shop_id, category) : une même catégorie ne peut
+--  pas être enregistrée deux fois pour une crèmerie.
+--  ON DELETE CASCADE côté crèmerie : les liens partent avec elle.
+--  ON DELETE RESTRICT côté catégorie : on ne peut pas supprimer une
+--  catégorie encore utilisée.
+-- ---------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS shop_categories (
+    shop_id  INT         NOT NULL,
+    category VARCHAR(50) NOT NULL,
+    PRIMARY KEY (shop_id, category),
+    CONSTRAINT fk_shop_categories_shop
+        FOREIGN KEY (shop_id) REFERENCES shops(id) ON DELETE CASCADE,
+    CONSTRAINT fk_shop_categories_category
+        FOREIGN KEY (category) REFERENCES categories(name) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------------------
+--  Vérification
+-- ---------------------------------------------------------------------
+SELECT (SELECT COUNT(*) FROM categories)      AS categories_disponibles,
+       (SELECT COUNT(*) FROM shop_categories) AS liaisons_existantes;

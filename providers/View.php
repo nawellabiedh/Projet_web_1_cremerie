@@ -1,10 +1,12 @@
 <?php
+
 namespace App\Providers;
 
 use Twig\Loader\FilesystemLoader;
 use Twig\Environment;
 
-class View{
+class View
+{
     static public function render(string $template, $data = [])
     {
         $loader = new FilesystemLoader('views');
@@ -12,6 +14,8 @@ class View{
         $twig->addGlobal('asset', ASSET);
         $twig->addGlobal('base', BASE);
         $twig->addGlobal('session', $_SESSION);
+        // Raccourci utilisé par la barre de navigation : {% if user %}
+        $twig->addGlobal('user', $_SESSION['user'] ?? null);
         if (isset($_SESSION['fingerPrint']) && $_SESSION['fingerPrint'] == md5($_SERVER['HTTP_USER_AGENT'] . $_SERVER['REMOTE_ADDR'])) {
             $guest = false;
         } else {
@@ -23,6 +27,7 @@ class View{
 
     static public function redirect(string $url)
     {
-        header('location:' . BASE . '/' . $url);
+        header('Location: ' . BASE . '/' . $url);
+        exit;
     }
 }

@@ -128,21 +128,54 @@ INSERT INTO shops (id, owner_id, city_id, name, description, address, postal_cod
 -- Images des crèmeries
 -- Adresses réelles et stables, pour que l'aperçu fonctionne.
 -- ---------------------------------------------------------------------
-INSERT INTO shop_images (shop_id, image_url, caption, position) VALUES
-(1, 'https://picsum.photos/seed/cone-vieuxport-1/800/600', 'La devanture au petit matin',        1),
-(1, 'https://picsum.photos/seed/cone-vieuxport-2/800/600', 'Le comptoir des parfums du jour',    2),
-(1, 'https://picsum.photos/seed/cone-vieuxport-3/800/600', 'Vue sur le quai',                    3),
-(2, 'https://picsum.photos/seed/cone-caramelia-1/800/600', 'La crèmerie en soirée',              1),
-(2, 'https://picsum.photos/seed/cone-caramelia-2/800/600', 'Le caramel à la fleur de sel',       2),
-(3, 'https://picsum.photos/seed/cone-gelato-1/800/600',    'Les bacs de gelato',                 1),
-(3, 'https://picsum.photos/seed/cone-gelato-2/800/600',    'La salle',                           2),
-(4, 'https://picsum.photos/seed/cone-sorbet-1/800/600',    'Sorbets aux petits fruits',          1),
-(5, 'https://picsum.photos/seed/cone-dore-1/800/600',      'La terrasse au bord de la rivière',  1),
-(5, 'https://picsum.photos/seed/cone-dore-2/800/600',      'Un cornet trempé au chocolat',       2),
-(6, 'https://picsum.photos/seed/cone-arctic-1/800/600',    'The gluten-free counter',            1);
-
+-- ---------------------------------------------------------------------
+-- Images des cremeries : photos reelles de glaces et gelato
+-- ---------------------------------------------------------------------
 
 -- ---------------------------------------------------------------------
+-- Images des cremeries : photos reelles de glaces et gelato
+-- ---------------------------------------------------------------------
+
+INSERT INTO shop_images (shop_id, image_url, caption, position) VALUES
+
+-- La Glaciere du Vieux-Port
+(1, 'https://images.unsplash.com/photo-1752962639070-54f854d78aff?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=60&w=3000',
+    'Vitrine de glaces artisanales', 1),
+
+(1, 'https://images.unsplash.com/photo-1756728504462-931c45d550ad?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=60&w=3000',
+    'Cornets et glaces molles', 2),
+
+(1, 'https://images.pexels.com/photos/5061192/pexels-photo-5061192.jpeg?auto=compress&dpr=1&h=750&w=1260',
+    'Selection de parfums de gelato', 3),
+
+-- Cremerie Caramelia
+(2, 'https://images.unsplash.com/photo-1753997737223-a54d0834a12e?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=60&w=3000',
+    'Comptoir de glaces', 1),
+
+(2, 'https://images.unsplash.com/photo-1752962639070-54f854d78aff?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=60&w=3000',
+    'Vitrine de parfums', 2),
+
+-- Gelato Bella
+(3, 'https://images.unsplash.com/photo-1765478006783-2df9698dfef6?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=60&w=3000',
+    'Assortiment de gelato italien', 1),
+
+(3, 'https://images.unsplash.com/photo-1753997737223-a54d0834a12e?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=60&w=3000',
+    'Presentation des parfums', 2),
+
+-- Sorbets du Fleuve
+(4, 'https://images.unsplash.com/photo-1753997738771-59eb766c75df?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=60&w=3000',
+    'Vitrine de sorbets', 1),
+
+-- Le Cornet Dore
+(5, 'https://images.unsplash.com/photo-1756728504462-931c45d550ad?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=60&w=3000',
+    'Cornets de glaces artisanales', 1),
+
+(5, 'https://images.unsplash.com/photo-1753997738771-59eb766c75df?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=60&w=3000',
+    'Parfums de glaces', 2),
+
+-- Arctic Scoop
+(6, 'https://images.pexels.com/photos/5061192/pexels-photo-5061192.jpeg?auto=compress&dpr=1&h=750&w=1260',
+    'Vitrine de gelato', 1);-- ---------------------------------------------------------------------
 -- Produits
 -- ---------------------------------------------------------------------
 INSERT INTO products (id, shop_id, name, price) VALUES
