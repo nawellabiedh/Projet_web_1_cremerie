@@ -19,9 +19,9 @@ import { showMessage } from "./message.js";
  * @returns {HTMLElement}
  */
 function messageTarget(form) {
-  const selector = form.dataset.messageTarget;
+    const selector = form.dataset.messageTarget;
 
-  return (selector && document.querySelector(selector)) || form;
+    return (selector && document.querySelector(selector)) || form;
 }
 
 /**
@@ -31,39 +31,36 @@ function messageTarget(form) {
  * @returns {Promise<void>}
  */
 async function toggleFavorite(form) {
-  const button = form.querySelector("button");
-  button.disabled = true;
+    const button = form.querySelector("button");
+    button.disabled = true;
 
-  try {
-    const data = await requestJson(form.action, {
-      method: "POST",
-      headers: { Accept: "application/json" },
-    });
+    try {
+        const data = await requestJson(form.action, {
+            method: "POST",
+            headers: { Accept: "application/json" },
+        });
 
-    button.textContent = data.favorite
-      ? "Retirer des favoris"
-      : "Ajouter aux favoris";
-    showMessage(messageTarget(form), data.message, "success");
-  } catch (error) {
-    const message =
-      error instanceof RequestError
-        ? "L’opération a échoué. Veuillez réessayer."
-        : error.message;
+        button.textContent = data.favorite ? "Retirer des favoris" : "Ajouter aux favoris";
+        showMessage(messageTarget(form), data.message, "success");
+    } catch (error) {
+        const message = error instanceof RequestError
+            ? "L’opération a échoué. Veuillez réessayer."
+            : error.message;
 
-    showMessage(messageTarget(form), message, "error");
-    console.error(error);
-  }
+        showMessage(messageTarget(form), message, "error");
+        console.error(error);
+    }
 
-  button.disabled = false;
+    button.disabled = false;
 }
 
 document.addEventListener("submit", (event) => {
-  const form = event.target.closest(".favorite-form");
+    const form = event.target.closest(".favorite-form");
 
-  if (!form) {
-    return;
-  }
+    if (!form) {
+        return;
+    }
 
-  event.preventDefault();
-  toggleFavorite(form);
+    event.preventDefault();
+    toggleFavorite(form);
 });

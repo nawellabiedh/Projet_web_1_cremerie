@@ -1,10 +1,14 @@
 document.addEventListener("DOMContentLoaded", () => {
-  initializeImageFields();
-  initializeProvinceCity();
+    initializeImageFields();
+    initializeProvinceCity();
 
-  getPicture(1);
-  getPicture(2);
-  getPicture(3);
+    getPicture(1);
+    getPicture(2);
+    getPicture(3);
+
+    previewLocalImage(1);
+    previewLocalImage(2);
+    previewLocalImage(3);
 });
 
 /* Récupérer le chemin de base du projet */
@@ -15,38 +19,38 @@ const BASE = "/projet_cremerie";
 ---------------------------------- */
 
 function getImageFields(n) {
-  const input = document.querySelector(`#image${n}_url`);
+    const input = document.querySelector(`#image${n}_url`);
 
-  if (!input) return null;
+    if (!input) return null;
 
-  return input.closest(".obligatory_image, .not-obligatory_image");
+    return input.closest(".obligatory_image, .not-obligatory_image");
 }
 
 function createButton(text, onClick, className) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.textContent = text;
-  button.className = className;
-  button.addEventListener("click", onClick);
-  return button;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = text;
+    button.className = className;
+    button.addEventListener("click", onClick);
+    return button;
 }
 
 function setFieldVisible(field, visible) {
-  if (!field) return;
+    if (!field) return;
 
-  field.hidden = !visible;
+    field.hidden = !visible;
 
-  field.querySelectorAll("input").forEach((input) => {
-    input.disabled = !visible;
+    field.querySelectorAll("input").forEach(input => {
+        input.disabled = !visible;
+
+        if (!visible) {
+            input.value = "";
+        }
+    });
 
     if (!visible) {
-      input.value = "";
+        field.querySelector("img.preview_image")?.remove();
     }
-  });
-
-  if (!visible) {
-    field.querySelector("img.preview_image")?.remove();
-  }
 }
 
 function initializeImageFields() {
@@ -100,7 +104,7 @@ function initializeImageFields() {
     },
     "btn-image_delete",
   );
-
+  
   deleteButton2.hidden = false;
   addButton2.hidden = hasImage3;
 
@@ -154,6 +158,40 @@ function getPicture(n) {
   });
 }
 
+
+/* Aperçu d'une image sélectionnée sur l'ordinateur */
+
+function previewLocalImage(n) {
+    const fileInput = document.querySelector(`#image${n}_file`);
+
+    if (!fileInput) return;
+
+    const container = fileInput.parentElement;
+
+    fileInput.addEventListener("change", () => {
+        const file = fileInput.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+            alert("Veuillez choisir un fichier image.");
+            fileInput.value = "";
+            return;
+        }
+
+        container.querySelector(".preview_image")?.remove();
+
+        const preview = new Image();
+        preview.className = "preview_image";
+        preview.alt = "Aperçu de l'image";
+
+        preview.src = URL.createObjectURL(file);
+
+        container.append(preview);
+    });
+}
+
+
 /* ----------------------------------
    PROVINCE ET VILLE
 ---------------------------------- */
@@ -183,25 +221,26 @@ async function getCities(provinceId) {
 }
 
 function initializeProvinceCity() {
-  const provinceSelect = document.querySelector("#province");
-  const citySelect = document.querySelector("#city");
+    const provinceSelect = document.querySelector("#province");
+    const citySelect = document.querySelector("#city");
 
-  if (!provinceSelect || !citySelect) return;
+    if (!provinceSelect || !citySelect) return;
 
-  provinceSelect.addEventListener("change", async () => {
-    const provinceId = provinceSelect.value;
+    provinceSelect.addEventListener("change", async () => {
+        const provinceId = provinceSelect.value;
 
-    citySelect.innerHTML = '<option value="">Choisir une ville</option>';
+        citySelect.innerHTML =
+            '<option value="">Choisir une ville</option>';
 
-    if (!provinceId) return;
+        if (!provinceId) return;
 
-    const result = await getCities(provinceId);
+        const result = await getCities(provinceId);
 
-    result.cities.forEach((city) => {
-      const option = document.createElement("option");
-      option.value = city.id;
-      option.textContent = city.name;
-      citySelect.append(option);
+        result.cities.forEach((city) => {
+          const option = document.createElement("option");
+          option.value = city.id;
+          option.textContent = city.name;
+          citySelect.append(option);
+        });
     });
-  });
 }

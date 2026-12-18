@@ -38,7 +38,7 @@ body:has(#filters:popover-open) {
 	overflow: hidden;
 }
 
-form#filter-form {
+form#filter-form{
 	display: contents;
 }
 

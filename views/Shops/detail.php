@@ -1,4 +1,4 @@
-{{ include('layouts/header.php', {title: 'Détails d'une crèmerie'}) }}
+{{ include('layouts/header.php', {title: "Détails d'une crèmerie"}) }}
 
 <main>
     <div role="status" id="favorite-message" class="container container__messages favorite-message"></div>
@@ -65,11 +65,35 @@
                 {% if products is not empty %}
                 <div class="shop-details__item">
                     <span class="shop-details__label">Produits :</span>
+
+                    {% if user and user.role == 'client' %}
+                    <form method="post" action="{{ base }}/shops/{{ shop.id }}/orders">
+
+                        {% for product in products %}
+                        <div>
+                            <label for="quantity_{{ product.id }}">
+                                {{ product.name }} — {{ product.price }}$
+                            </label>
+
+                            <input
+                                type="number"
+                                id="quantity_{{ product.id }}"
+                                name="quantities[{{ product.id }}]"
+                                min="0"
+                                value="0">
+                        </div>
+                        {% endfor %}
+
+                        <button type="submit" class ="user-edit_submit">Passer la commande</button>
+                    </form>
+
+                    {% else %}
                     <ul>
                         {% for product in products %}
                         <li>{{ product.name }} — {{ product.price }}$</li>
                         {% endfor %}
                     </ul>
+                    {% endif %}
                 </div>
                 {% endif %}
             </section>

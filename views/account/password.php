@@ -8,9 +8,9 @@
 <main>
 
     <h1>Modifier le mot de passe</h1>
-
+    
     <form method="post" action="{{ base }}/account/password" class="register-form">
-
+    
         <div class="register-form__field">
             <label for="old_password" class="register-form__label">
                 Mot de passe actuel *
@@ -28,7 +28,7 @@
                 {% endif %}
             </password-toggle>
         </div>
-
+    
         <div class="register-form__field">
             <label for="new_password" class="register-form__label">
                 Nouveau mot de passe *
@@ -49,7 +49,7 @@
                 {% endif %}
             </password-toggle>
         </div>
-
+    
         <div class="register-form__field">
             <label for="password_confirmation" class="register-form__label">
                 Confirmer le nouveau mot de passe *
@@ -67,11 +67,11 @@
                 {% endif %}
             </password-toggle>
         </div>
-
+    
         <button type="submit" class="register-form__submit">
             Modifier le mot de passe
         </button>
-
+    
     </form>
 </main>
 

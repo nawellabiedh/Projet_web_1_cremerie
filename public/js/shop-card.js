@@ -35,9 +35,9 @@ const ASSET = document.body.dataset.asset ?? "";
  * @returns {string}
  */
 function iconUrl(category, dark) {
-  const name = category.toLowerCase().replace("yogourt", "yogurt");
+    const name = category.toLowerCase().replace("yogourt", "yogurt");
 
-  return `${ASSET}/img/${name}${dark ? " dark" : ""}.svg`;
+    return `${ASSET}/img/${name}${dark ? " dark" : ""}.svg`;
 }
 
 /**
@@ -50,12 +50,12 @@ function iconUrl(category, dark) {
  * @returns {HTMLImageElement}
  */
 function createIcon(source, baseClass, themeClass) {
-  const icon = document.createElement("img");
-  icon.src = source;
-  icon.alt = "";
-  icon.classList.add(baseClass, themeClass);
+    const icon = document.createElement("img");
+    icon.src = source;
+    icon.alt = "";
+    icon.classList.add(baseClass, themeClass);
 
-  return icon;
+    return icon;
 }
 
 /**
@@ -65,31 +65,31 @@ function createIcon(source, baseClass, themeClass) {
  * @returns {HTMLElement|null}
  */
 function createFigure(shop) {
-  const figure = document.createElement("figure");
-  figure.className = "image_creme";
+    const figure = document.createElement("figure");
+    figure.className = "image_creme";
 
-  const link = document.createElement("a");
-  link.href = `${BASE}/shops/${shop.id}`;
+    const link = document.createElement("a");
+    link.href = `${BASE}/shops/${shop.id}`;
 
-  const image = document.createElement("img");
-  image.loading = "lazy";
+    const image = document.createElement("img");
+    image.loading = "lazy";
 
-  if (shop.image_url) {
-    image.src = shop.image_url;
-    image.alt = shop.image_caption || `Photo de ${shop.name}`;
-  } else {
-    image.src = `${ASSET}/img/popsicles.png`;
-    image.alt = shop.name;
-  }
+    if (shop.image_url) {
+        image.src = shop.image_url;
+        image.alt = shop.image_caption || `Photo de ${shop.name}`;
+    } else {
+        image.src = `${ASSET}/img/popsicles.png`;
+        image.alt = shop.name;
+    }
 
-  link.append(image);
+    link.append(image);
 
-  const caption = document.createElement("figcaption");
-  caption.textContent = shop.image_caption || "Photo de la crèmerie";
+    const caption = document.createElement("figcaption");
+    caption.textContent = shop.image_caption || "Photo de la crèmerie";
 
-  figure.append(link, caption);
+    figure.append(link, caption);
 
-  return figure;
+    return figure;
 }
 
 /**
@@ -99,21 +99,21 @@ function createFigure(shop) {
  * @returns {HTMLUListElement}
  */
 function createCategories(categories) {
-  const list = document.createElement("ul");
-  list.className = "categories_creme";
+    const list = document.createElement("ul");
+    list.className = "categories_creme";
 
-  for (const category of categories) {
-    const item = document.createElement("li");
-    item.className = "type_creme";
-    item.append(
-      createIcon(iconUrl(category, false), "icone_creme", "icone-clair"),
-      createIcon(iconUrl(category, true), "icone_creme", "icone-sombre"),
-      category,
-    );
-    list.append(item);
-  }
+    for (const category of categories) {
+        const item = document.createElement("li");
+        item.className = "type_creme";
+        item.append(
+            createIcon(iconUrl(category, false), "icone_creme", "icone-clair"),
+            createIcon(iconUrl(category, true), "icone_creme", "icone-sombre"),
+            category,
+        );
+        list.append(item);
+    }
 
-  return list;
+    return list;
 }
 
 /**
@@ -123,54 +123,53 @@ function createCategories(categories) {
  * @returns {HTMLLIElement}
  */
 export function createShopCard(shop) {
-  // C'est le <li> lui-même qui porte .article_creme : il est à la fois
-  // l'élément de la liste et la grille interne de la carte.
-  const article = document.createElement("li");
-  article.className = "article_creme";
-  article.dataset.shopId = String(shop.id);
+    // C'est le <li> lui-même qui porte .article_creme : il est à la fois
+    // l'élément de la liste et la grille interne de la carte.
+    const article = document.createElement("li");
+    article.className = "article_creme";
+    article.dataset.shopId = String(shop.id);
 
-  article.append(createFigure(shop));
+    article.append(createFigure(shop));
 
-  const title = document.createElement("h2");
-  const titleLink = document.createElement("a");
-  titleLink.href = `${BASE}/shops/${shop.id}`;
-  titleLink.textContent = shop.name;
-  title.append(titleLink);
+    const title = document.createElement("h2");
+    const titleLink = document.createElement("a");
+    titleLink.href = `${BASE}/shops/${shop.id}`;
+    titleLink.textContent = shop.name;
+    title.append(titleLink);
 
-  const address = document.createElement("address");
-  address.append(
-    createIcon(`${ASSET}/img/location1.svg`, "icone_adresse", "icone-clair"),
-    createIcon(`${ASSET}/img/location2.svg`, "icone_adresse", "icone-sombre"),
-    [shop.address, shop.city_name, shop.province_name]
-      .filter(Boolean)
-      .join(", "),
-  );
+    const address = document.createElement("address");
+    address.append(
+        createIcon(`${ASSET}/img/location1.svg`, "icone_adresse", "icone-clair"),
+        createIcon(`${ASSET}/img/location2.svg`, "icone_adresse", "icone-sombre"),
+        [shop.address, shop.city_name, shop.province_name].filter(Boolean).join(", "),
+    );
 
-  const note = document.createElement("p");
-  note.className = "note";
-  note.textContent = shop.average_rating
-    ? `Note moyenne : ${shop.average_rating}/5`
-    : "Aucun avis";
+    const note = document.createElement("p");
+    note.className = "note";
+    note.textContent = shop.average_rating
+        ? `Note moyenne : ${shop.average_rating}/5`
+        : "Aucun avis";
 
-  article.append(title, address, note);
+    article.append(title, address, note);
 
-  if (shop.categories.length > 0) {
-    article.append(createCategories(shop.categories));
-  }
+    if (shop.categories.length > 0) {
+        article.append(createCategories(shop.categories));
+    }
 
-  if (shop.description) {
-    const description = document.createElement("p");
-    description.className = "description";
-    description.textContent = shop.description;
-    article.append(description);
-  }
+    if (shop.description) {
+        const description = document.createElement("p");
+        description.className = "description";
+        description.textContent = shop.description;
+        article.append(description);
+    }
 
-  if (shop.distance_km !== null && shop.distance_km !== undefined) {
-    const distance = document.createElement("p");
-    distance.className = "description";
-    distance.textContent = `À ${shop.distance_km} km de vous`;
-    article.append(distance);
-  }
+    if (shop.distance_km !== null && shop.distance_km !== undefined) {
+        const distance = document.createElement("p");
+        distance.className = "description";
+        distance.textContent = `À ${shop.distance_km} km de vous`;
+        article.append(distance);
+    }
 
-  return article;
+
+    return article;
 }

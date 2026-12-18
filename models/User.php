@@ -9,7 +9,7 @@ class User extends CRUD
     protected $fillable = ['first_name', 'last_name', 'email', 'password_hash', 'role', 'created_at', 'users_id'];
 
 
-    public function hashPassword(string $password, $cost = 10): string
+    public function hashPassword(string $password, $cost = 10):string 
     {
         $options = [
             'cost' => $cost
@@ -17,17 +17,17 @@ class User extends CRUD
         return password_hash($password, PASSWORD_BCRYPT, $options);
     }
 
-    public function checkUser(string $email, string $password): bool
+    public function checkUser(string $email, string $password):bool
     {
         $user = $this->unique('email', $email);
 
-        if ($user) {
-            if (password_verify($password, $user['password'])) {
+        if($user){
+            if(password_verify($password, $user['password'])){
                 session_regenerate_id();
                 $_SESSION['user_id'] = $user['id'];
                 $_SESSION['user_first_name'] = $user['first_name'];
                 $_SESSION['user_role'] = $user['role'];
-                $_SESSION['fingerPrint'] = md5($_SERVER['HTTP_USER_AGENT'] . $_SERVER['REMOTE_ADDR']);
+                $_SESSION['fingerPrint'] = md5($_SERVER['HTTP_USER_AGENT'].$_SERVER['REMOTE_ADDR']);
                 return true;
             } else {
                 return false;

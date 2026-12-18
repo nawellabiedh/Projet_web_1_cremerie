@@ -20,7 +20,7 @@
                 <dd class="description-list_detail">{{ order.total }} $</dd>
             </dl>
         </fieldset>
-
+        
         <a href="{{ base }}/account/order?id={{ order.id }}" class="user-edit_btn">Voir les détails</a>
     </div>
     {% endfor %}

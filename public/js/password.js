@@ -9,7 +9,7 @@ function main() {
   if (passwordEl === null || hintEl === null) {
     return;
   }
-
+  
   const fieldEl = passwordEl.closest(".register-form__field");
   if (fieldEl === null) {
     return;
@@ -24,7 +24,7 @@ function main() {
   }
 
   fieldEl.appendChild(feedbackEl);
-
+  
   passwordEl.addEventListener("blur", async () => {
     const password = passwordEl.value;
 
@@ -100,7 +100,7 @@ async function checkPassword(password) {
       throw new RequestError("Le serveur n'a pas retourné un JSON valide.");
     }
     if (data && data.field_errors && data.field_errors.password) {
-      throw new ValidationError(data.field_errors.password);
+      throw new ValidationError(data.field_errors.password); 
     }
   }
 

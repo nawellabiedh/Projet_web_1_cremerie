@@ -41,6 +41,7 @@ Route::post('/account/delete', 'AccountController@delete');
 // ---------------------------------------------------------------------
 Route::get('/account/orders', 'OrderController@index');
 Route::get('/account/order', 'OrderController@show');
+Route::post('/shops/{id}/orders', 'OrderController@store');
 
 // ---------------------------------------------------------------------
 //  Crèmeries

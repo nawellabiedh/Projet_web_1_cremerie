@@ -6,7 +6,7 @@
     border-radius: 2rem;
     border: 2px solid var(--strawberry);
     font-size: 1rem;
-    margin-left: 1rem;
+    margin-left:1rem;
 }
 
 
@@ -29,7 +29,6 @@
     flex: 1;
     min-width: 0;
 }
-
 .login-form__field password-toggle,
 .register-form__field password-toggle {
     display: flex;
@@ -62,8 +61,7 @@ main:has(.login-form) {
     margin: 1rem auto;
 }
 
-.container__messages,
-.message {
+.container__messages, .message {
     text-align: center;
     font-size: 1.5rem;
     font-weight: 600;

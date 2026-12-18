@@ -16,6 +16,7 @@
 
     <form
         method="post"
+        enctype="multipart/form-data"
         class="formulaire_creme"
         action="{{ shop ? base ~ '/shops/' ~ shop.id ~ '/edit' : base ~ '/shops/create' }}">
 
@@ -159,6 +160,9 @@
                             class="input_url"
                             value="{{ old.image1_url|default(images[0].image_url|default(''))|e }}">
 
+                        <label for="image1_file" class="label_url">Choisir une image</label>
+                        <input type="file" id="image1_file" name="image1_file" accept="image/jpeg,image/png,image/gif,image/webp">
+
                         <label for="image1_caption" class="label_caption">
                             Légende
                         </label>
@@ -194,6 +198,14 @@
                             value="{{ old.image2_url|default(images[1].image_url|default(''))|e }}"
                             {% if images[1] is not defined %}disabled{% endif %}>
 
+                        <label for="image2_file">Choisir une image</label>
+                        <input
+                            type="file"
+                            id="image2_file"
+                            name="image2_file"
+                            accept="image/jpeg,image/png,image/gif,image/webp"
+                            {% if images[1] is not defined %}disabled{% endif %}>
+
                         <label for="image2_caption" class="label_caption">
                             Légende
                         </label>
@@ -226,6 +238,14 @@
                             name="image3_url"
                             class="input_url"
                             value="{{ old.image3_url|default(images[2].image_url|default(''))|e }}"
+                            {% if images[2] is not defined %}disabled{% endif %}>
+
+                        <label for="image3_file">Choisir une image</label>
+                        <input
+                            type="file"
+                            id="image3_file"
+                            name="image3_file"
+                            accept="image/jpeg,image/png,image/gif,image/webp"
                             {% if images[2] is not defined %}disabled{% endif %}>
 
                         <label for="image3_caption" class="label_caption">

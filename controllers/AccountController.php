@@ -19,9 +19,13 @@ class AccountController
             exit;
         }
 
-        $model = new CustomerProfile();
-
-        $profile = $model->findByUserId($_SESSION['user']['id']);
+        if ($_SESSION['user']['role'] === 'proprietaire') {
+            $model = new User();
+            $profile = $model->find($_SESSION['user']['id']);
+        } else {
+            $model = new CustomerProfile();
+            $profile = $model->findByUserId($_SESSION['user']['id']);
+        }
 
         return View::render('account/profile', [
             'profile' => $profile
@@ -39,9 +43,13 @@ class AccountController
             exit;
         }
 
-        $model = new CustomerProfile();
-
-        $profile = $model->findByUserId($_SESSION['user']['id']);
+        if ($_SESSION['user']['role'] === 'proprietaire') {
+            $model = new User();
+            $profile = $model->find($_SESSION['user']['id']);
+        } else {
+            $model = new CustomerProfile();
+            $profile = $model->findByUserId($_SESSION['user']['id']);
+        }
 
         $cityModel = new City();
         $cities = $cityModel->select('name');
@@ -149,8 +157,13 @@ class AccountController
         }
 
         if (!empty($errors)) {
-            $profileModel = new CustomerProfile();
-            $profile = $profileModel->findByUserId($_SESSION['user']['id']);
+            if ($_SESSION['user']['role'] === 'proprietaire') {
+                $profileModel = new User();
+                $profile = $profileModel->find($_SESSION['user']['id']);
+            } else {
+                $profileModel = new CustomerProfile();
+                $profile = $profileModel->findByUserId($_SESSION['user']['id']);
+            }
 
             return View::render('account/edit', [
                 'profile' => $profile,

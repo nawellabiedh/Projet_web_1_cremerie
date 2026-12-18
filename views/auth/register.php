@@ -8,11 +8,11 @@
 <main>
 
     <h1>Créer un compte</h1>
-
+    
     {% if errors.form is defined %}
     <p class="message message--error" role="alert">{{ errors.form }}</p>
     {% endif %}
-
+    
     <form method="post" action="{{ base }}/register" class="register-form">
         <div class="register-form__field">
             <label for="email" class="register-form__label">Courriel *</label>
@@ -28,7 +28,7 @@
             <p class="register-form__error">{{ errors.email }}</p>
             {% endif %}
         </div>
-
+    
         <div class="register-form__field">
             <label for="name" class="register-form__label">Nom *</label>
             <input
@@ -43,7 +43,7 @@
             <p class="register-form__error">{{ errors.name }}</p>
             {% endif %}
         </div>
-
+    
         <div class="register-form__field">
             <label for="password" class="register-form__label">
                 Mot de passe *
@@ -64,7 +64,7 @@
             <p class="register-form__error">{{ errors.password }}</p>
             {% endif %}
         </div>
-
+    
         <button type="submit" class="register-form__submit">Créer le compte</button>
     </form>
 </main>

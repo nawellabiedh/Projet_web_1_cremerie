@@ -1,13 +1,13 @@
 footer::before {
-    content: "";
-    display: block;
-    height: 16px;
-    background-image: url("../img/stripes-footer-light.svg");
-    background-repeat: no-repeat;
-    background-size: 100% auto;
+	content: "";
+	display: block;
+	height: 16px;
+	background-image: url("../img/stripes-footer-light.svg");
+	background-repeat: no-repeat;
+	background-size: 100% auto;
 }
 
-footer p {
+footer p { 
     text-align: center;
     margin: 1.5rem;
 }
@@ -30,7 +30,7 @@ body.dark footer::before {
     }
 
     footer::before {
-        height: 24px;
-        background-size: 200% auto;
-    }
+		height: 24px;
+		background-size: 200% auto;
+	}
 }

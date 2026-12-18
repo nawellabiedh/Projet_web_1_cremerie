@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Models;
-
 use App\Models\CRUD;
 
 class Order extends CRUD
