@@ -24,14 +24,14 @@
 
 /* General nav structure */
 nav {
-    display: flex;
+	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	padding: 16px 32px;
-    font-size: 16px;
-    text-transform: uppercase;
-    font-weight: 600;
-    height: 80px;
+	font-size: 16px;
+	text-transform: uppercase;
+	font-weight: 600;
+	height: 80px;
 }
 
 nav.nav-authenticated {
@@ -59,56 +59,42 @@ nav.nav-authenticated .nav-account {
 .logo-light img,
 .logo-dark img {
 	height: 48px;
-	margin-top: -8px;  /* Ajustement illusion optique*/
+	margin-top: -8px;
+	/* Ajustement illusion optique*/
 
 }
 
 /* Links (Mes favoris, Ajouter une crèmerie, mes crèmeries) */
 .nav-links {
-	margin-bottom: -4px; /* Ajustement illusion optique*/
+	margin-bottom: -4px;
+	/* Ajustement illusion optique*/
 }
 
 .nav-links li a {
-    text-decoration: none;
+	text-decoration: none;
 	line-height: 130%;
-    color: black;
+	color: black;
 	transition: 0.2s ease;
-	
+
 }
 
 .nav-links li a:hover {
-    text-decoration: underline 2px solid;
-    text-underline-offset: 4px;   
-}    
+	text-decoration: underline 2px solid;
+	text-underline-offset: 4px;
+}
 
 /* Buttons (connexion / compte / déconnexion) */
 .btn a {
-    text-decoration: none;
-    color: var(--french-vanilla);
-} 
-/* Même dimensions que le bouton Se connecter du formulaire */
-.base_header .nav-account .btn {
-    padding: 8px 16px;
-    min-height: 32px;
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+	text-decoration: none;
+	color: var(--french-vanilla);
 }
 
-.base_header .nav-account .btn a {
-    display: block;
-	padding-top: 0.2rem;
-    font-size: 20px;
-    line-height: 1;
-    white-space: nowrap;
-}
 .nav-account button {
-    background-color: var(--chocolat-milk);
-    color: var(--french-vanilla);
-    font-size: 16px;
-    text-transform: uppercase;
-    font-weight: 600; 
+	background-color: var(--chocolat-milk);
+	color: var(--french-vanilla);
+	font-size: 16px;
+	text-transform: uppercase;
+	font-weight: 600;
 }
 
 .nav-account li {
@@ -116,19 +102,21 @@ nav.nav-authenticated .nav-account {
 }
 
 .nav-account li:hover {
-	padding: 8px 20px;		/* +4px de chaque côté par rapport aux 8px 16px du .btn */
-	margin: 0 -4px;       	/* compense exactement les +4px ajoutés */
+	padding: 8px 20px;
+	/* +4px de chaque côté par rapport aux 8px 16px du .btn */
+	margin: 0 -4px;
+	/* compense exactement les +4px ajoutés */
 }
 
 /* Button light/dark mode */
-.theme-mode{ 
-    display: flex;
+.theme-mode {
+	display: flex;
 	align-items: center;
 	justify-content: center;
 	padding: 8px 10px;
 	background-color: var(--chocolat-milk);
 	border-radius: 12px;
-    transition: 0.2s ease;
+	transition: 0.2s ease;
 }
 
 .theme-mode img {
@@ -137,16 +125,19 @@ nav.nav-authenticated .nav-account {
 }
 
 .theme-mode:hover {
-	padding: 8px 14px; 		/* +4px de chaque côté par rapport aux 8px 10px */
-	margin: 0 -4px;			/* compense exactement les +4px */
+	padding: 8px 14px;
+	/* +4px de chaque côté par rapport aux 8px 10px */
+	margin: 0 -4px;
+	/* compense exactement les +4px */
 }
 
 /* Handles the light/dark mode changes */
-.logo-light{
-    display: inline;
+.logo-light {
+	display: inline;
 }
 
-.icon-sun, .logo-dark {
+.icon-sun,
+.logo-dark {
 	display: none;
 }
 
@@ -169,20 +160,20 @@ body.dark .base_header::after {
 }
 
 body.dark .nav-links li a {
-    color: var(--french-vanilla);
+	color: var(--french-vanilla);
 }
 
 body.dark .btn a {
-    color: var(--dark-chocolat);
+	color: var(--dark-chocolat);
 }
 
 body.dark .nav-account button {
-    background-color: var(--french-vanilla);
-    color: var(--dark-chocolat);
+	background-color: var(--french-vanilla);
+	color: var(--dark-chocolat);
 }
 
 body.dark .theme-mode {
-    background-color: var(--french-vanilla);
+	background-color: var(--french-vanilla);
 }
 
 
@@ -258,12 +249,12 @@ nav.mobile,
 	}
 
 	/* Hamburger/X icons based on open/closed state and dark/light mode */
-	.nav-toggle-input:checked ~ .nav-toggle .menu-burger-light,
-	.nav-toggle-input:checked ~ .nav-toggle .menu-burger-dark {
+	.nav-toggle-input:checked~.nav-toggle .menu-burger-light,
+	.nav-toggle-input:checked~.nav-toggle .menu-burger-dark {
 		display: none;
 	}
 
-	.nav-toggle-input:checked ~ .nav-toggle .close-icon {
+	.nav-toggle-input:checked~.nav-toggle .close-icon {
 		display: inline;
 	}
 
@@ -284,7 +275,7 @@ nav.mobile,
 		display: none;
 	}
 
-	.nav-toggle-input:checked ~ .mobile-menu {
+	.nav-toggle-input:checked~.mobile-menu {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -300,7 +291,7 @@ nav.mobile,
 		z-index: 10;
 	}
 
-	body.dark .nav-toggle-input:checked ~ .mobile-menu {
+	body.dark .nav-toggle-input:checked~.mobile-menu {
 		background-color: var(--dark-chocolat);
 	}
 
@@ -319,7 +310,7 @@ nav.mobile,
 	}
 
 	.nav-links li a:hover {
-		text-decoration: none;  
+		text-decoration: none;
 	}
 
 	/* Mobile button (compte/déconnexion)*/
@@ -343,14 +334,14 @@ nav.mobile,
 		z-index: 11;
 	}
 
-	.theme-mode{
+	.theme-mode {
 		border: 1px solid var(--french-vanilla);
 		border-radius: 14px;
 	}
 
 	.theme-mode:hover {
-		padding: 8px 10px; 		
-		margin: 0;			
+		padding: 8px 10px;
+		margin: 0;
 	}
 
 	/*Logo */

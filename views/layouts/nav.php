@@ -18,11 +18,9 @@
 				<button type="submit">Se déconnecter</button>
 			</form>
 		</li>
-		<li>
-			<button type="button" class="theme-toggle" aria-pressed="false">
-				<img src="{{ asset }}/img/moon-icon.svg" alt="">
-			</button>
-		</li>
+		<button type="button" class="theme-mode" aria-pressed="false">
+			<img src="{{ asset }}/img/moon-icon.svg" alt="">
+		</button>
 	</ul>
 	{% else %}
 	<a href="{{ base }}/" class="logo-light"><img src="{{ asset }}/img/logo-light.svg" alt="Cône"></a>
@@ -31,12 +29,10 @@
 	<ul class="nav-account theme-slot">
 		<li class="btn"><a href="{{ base }}/login">Se connecter</a></li>
 		<li class="btn"><a href="{{ base }}/register">Créer un compte</a></li>
-		<li>
-			<button type="button" class="theme-mode theme-toggle" aria-pressed="false">
-				<img src="{{ asset }}/img/moon-icon.svg" alt="" class="icon-moon">
-				<img src="{{ asset }}/img/sun-icon.svg" alt="" class="icon-sun">
-			</button>
-		</li>
+		<button type="button" class="theme-mode theme-toggle" aria-pressed="false">
+			<img src="{{ asset }}/img/moon-icon.svg" alt="" class="icon-moon">
+			<img src="{{ asset }}/img/sun-icon.svg" alt="" class="icon-sun">
+		</button>
 	</ul>
 	{% endif %}
 	</nav>
@@ -55,7 +51,7 @@
 		<a href="{{ base }}/" class="logo-dark"><img src="{{ asset }}/img/logo-dark.svg" alt="Cône"></a>
 
 		<div class="theme-slot">
-			<button type="button" class="theme-toggle" aria-pressed="false">
+			<button type="button" class="theme-mode" aria-pressed="false">
 				<img src="{{ asset }}/img/moon-icon.svg" alt="">
 			</button>
 		</div>

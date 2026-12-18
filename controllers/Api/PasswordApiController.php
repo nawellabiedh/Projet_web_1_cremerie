@@ -21,7 +21,6 @@ class PasswordApiController
             $errors['password'] = 'Le mot de passe doit contenir un chiffre.';
         }
 
-
         // Retourner les erreurs au format JSON
         if (!empty($errors)) {
             http_response_code(422);

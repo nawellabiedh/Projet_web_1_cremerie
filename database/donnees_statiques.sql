@@ -125,6 +125,24 @@ INSERT INTO shops (id, owner_id, city_id, name, description, address, postal_cod
 
 
 -- ---------------------------------------------------------------------
+-- Catégories des crèmeries
+-- ---------------------------------------------------------------------
+INSERT INTO shop_categories (shop_id, category) VALUES
+(1, 'Molle'),
+(1, 'Crème glacée'),
+(2, 'Crème glacée'),
+(3, 'Gelato'),
+(3, 'Végane'),
+(4, 'Sorbet'),
+(4, 'Sans produits laitiers'),
+(4, 'Végane'),
+(5, 'Crème glacée'),
+(5, 'Yogourt glacé'),
+(6, 'Crème glacée'),
+(6, 'Sans gluten');
+
+
+-- ---------------------------------------------------------------------
 -- Images des crèmeries
 -- Adresses réelles et stables, pour que l'aperçu fonctionne.
 -- ---------------------------------------------------------------------

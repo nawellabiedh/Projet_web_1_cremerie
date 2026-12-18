@@ -1,5 +1,5 @@
 /** Erreur levée lorsqu'une requête échoue, quelle qu'en soit la cause. */
-export class RequestError extends Error { }
+export class RequestError extends Error {}
 
 /**
  * Construit une URL en y ajoutant des paramètres de requête.
@@ -39,7 +39,9 @@ export async function requestJson(url, options = {}) {
   }
 
   if (!response.ok) {
-    throw new RequestError(`Le serveur a répondu avec une erreur (${response.status}).`);
+    throw new RequestError(
+      `Le serveur a répondu avec une erreur (${response.status}).`,
+    );
   }
 
   try {

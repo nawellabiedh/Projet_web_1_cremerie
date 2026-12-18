@@ -1,13 +1,3 @@
-<!-- <?php
-if (!function_exists('e')) {
-    function e(?string $value): string
-    {
-        return htmlspecialchars($value ?? '', ENT_QUOTES, 'UTF-8');
-    }
-}
-
-$title = $title ?? 'Cône';
-?> -->
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -24,5 +14,3 @@ $title = $title ?? 'Cône';
     <header class="base_header">
         {{ include('layouts/nav.php') }}
     </header>
-
-    <main>

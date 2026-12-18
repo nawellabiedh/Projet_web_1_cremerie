@@ -40,7 +40,7 @@ h1 {
     font-family: var(--font-title);
     font-size: 48px;
     margin-left: 1rem;
-   
+
 }
 
 h2 {
@@ -72,6 +72,10 @@ figcaption {
 
 body.dark .btn {
     background-color: var(--french-vanilla);
+}
+
+.erreur_btn {
+    margin: 1rem 0 0 0;
 }
 
 

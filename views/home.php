@@ -1,7 +1,5 @@
 {{ include('layouts/header.php', {title: 'Accueil'}) }}
 
-<h1>Crèmeries</h1>
-
 <main data-base="{{ base }}" data-asset="{{ asset }}">
 
     <!-- Barre de recherche -->
@@ -66,7 +64,7 @@
                 value="{{ q|default('')|e }}">
 
             <!-- Filtre par ville -->
-            <div>
+            <div class="filters-ville">
                 <label for="city_id">Ville</label>
 
                 <select name="city_id" id="city_id">
@@ -127,7 +125,7 @@
             </fieldset>
 
             <!-- Tri -->
-            <div>
+            <div class="filters-tri">
                 <label for="sort">Trier par</label>
 
                 <select name="sort" id="sort">
@@ -169,32 +167,35 @@
         </form>
     </div>
 
+    <!-- Message de recherche -->
+    <div id="search-message"></div>
+
     <!-- Liste des crèmeries -->
     <section>
 
-        <h2 class="titre_accueil">
+        <h1 class="titre_accueil">
             Crèmeries
-        </h2>
+            </h2>
 
-        <p class="nombre_cremerie" id="search-count">
-            {{ shops|length }} crèmerie(s)
-        </p>
+            <p class="nombre_cremerie" id="search-count">
+                {{ shops|length }} crèmerie(s)
+            </p>
 
-        <ol class="liste_creme" id="shop-list">
+            <ol class="liste_creme" id="shop-list">
 
-            {% for shop in shops %}
+                {% for shop in shops %}
 
-            {% include 'layouts/shop_card.php' with {'shop': shop} %}
+                {% include 'layouts/shop_card.php' with {'shop': shop} %}
 
-            {% else %}
+                {% else %}
 
-            <li class="none_creme">
-                Aucune crèmerie trouvée.
-            </li>
+                <li class="none_creme">
+                    Aucune crèmerie trouvée.
+                </li>
 
-            {% endfor %}
+                {% endfor %}
 
-        </ol>
+            </ol>
 
     </section>
 

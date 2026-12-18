@@ -16,7 +16,7 @@ class CityApiController
         // Récupérer les villes de la province
         $city = new City();
 
-        $sql = "SELECT id FROM cities WHERE province_id = :province_id";
+        $sql = "SELECT id, name FROM cities WHERE province_id = :province_id";
 
         $stmt = $city->prepare($sql);
         $stmt->execute([
@@ -25,18 +25,21 @@ class CityApiController
 
         $cities = $stmt->fetchAll();
 
-        // Préparer la liste des identifiants
-        $cityIds = [];
+        // Préparer la liste des villes
+        $cityList = [];
 
         foreach ($cities as $item) {
-            $cityIds[] = $item['id'];
+            $cityList[] = [
+                'id' => $item['id'],
+                'name' => $item['name']
+            ];
         }
 
         // Retourner les données en JSON
         header('Content-Type: application/json');
 
         echo json_encode([
-            'city_ids' => $cityIds
+            'cities' => $cityList
         ]);
     }
 }

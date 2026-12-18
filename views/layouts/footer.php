@@ -1,7 +1,5 @@
-</main>
-
 <footer>
-    <p>&copy; Cone</p>
+    <p>&copy; Cone - Splenderly Jean Louis & Nawel Labiedh</p>
 </footer>
 
 </html>

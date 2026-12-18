@@ -25,7 +25,7 @@ function main() {
 
   fieldEl.appendChild(feedbackEl);
 
-  passwordEl.addEventListener("input", async () => {
+  passwordEl.addEventListener("blur", async () => {
     const password = passwordEl.value;
 
     if (password === "") {

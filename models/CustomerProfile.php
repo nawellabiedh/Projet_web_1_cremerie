@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Models;
+
 use App\Models\CRUD;
 
 class CustomerProfile extends CRUD

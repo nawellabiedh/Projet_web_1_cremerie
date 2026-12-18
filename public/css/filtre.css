@@ -38,6 +38,10 @@ body:has(#filters:popover-open) {
 	overflow: hidden;
 }
 
+form#filter-form {
+	display: contents;
+}
+
 
 /* --------------------------------------------------
    2. EN-TÊTE
@@ -62,7 +66,7 @@ body:has(#filters:popover-open) {
 	align-items: center;
 	justify-content: center;
 	flex-shrink: 0;
-	padding:0.3rem 0.5rem;
+	padding: 0.3rem 0.5rem;
 	border-radius: 1.3rem;
 	margin-top: -8px;
 	background-color: var(--chocolat-milk);
@@ -84,13 +88,15 @@ body:has(#filters:popover-open) {
 	margin: 0;
 }
 
-#filters > div {
+#filters .filters-ville,
+#filters .filters-tri {
 	display: flex;
 	align-items: center;
 	gap: 1rem;
 }
 
-#filters > div > label,
+#filters .filters-ville>label,
+#filters .filters-tri>label,
 #filters legend {
 	flex-shrink: 0;
 	font-weight: 600;
@@ -140,7 +146,7 @@ body:has(#filters:popover-open) {
 	gap: 0.6rem 0.75rem;
 }
 
-.filters-categories > div {
+.filters-categories>div {
 	display: flex;
 	align-items: center;
 	gap: 0.4rem;
@@ -244,7 +250,7 @@ body:has(#filters:popover-open) {
 }
 
 .search-field label {
-	padding:0 1rem;
+	padding: 0 1rem;
 	text-transform: uppercase;
 	font-weight: 600;
 	font-size: 2rem;
@@ -264,7 +270,7 @@ body:has(#filters:popover-open) {
 	justify-content: center;
 	flex-shrink: 0;
 	margin: 0 1rem;
-	padding:0.5rem 1rem;
+	padding: 0.5rem 1rem;
 	border-radius: 1.5rem;
 	background-color: var(--chocolat-milk);
 }
@@ -275,7 +281,7 @@ body:has(#filters:popover-open) {
 }
 
 /* Le > exclut la loupe, qui est imbriquée dans .search-field */
-.search-bar > button {
+.search-bar>button {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -291,7 +297,7 @@ body:has(#filters:popover-open) {
 	font-size: 2rem;
 }
 
-.search-bar > button img {
+.search-bar>button img {
 	width: 2.5rem;
 	height: 2.5rem;
 }
@@ -303,7 +309,7 @@ body:has(#filters:popover-open) {
 
 body.dark #filters,
 body.dark .search-field,
-body.dark .search-bar > button {
+body.dark .search-bar>button {
 	background-color: var(--default-form-dark);
 }
 
@@ -343,8 +349,8 @@ body.dark .filters-actions button {
 	.filters-header h2 {
 		font-size: 2rem;
 	}
-	
-	#filters > div > label,
+
+	#filters>div>label,
 	#filters legend {
 		font-size: 1.25rem;
 	}
@@ -369,12 +375,12 @@ body.dark .filters-actions button {
 		gap: 1rem;
 	}
 
-	.search-bar > button {
-		padding:1.3rem 1.5rem;
+	.search-bar>button {
+		padding: 1.3rem 1.5rem;
 		font-size: 1.5rem;
 	}
 
-	.search-bar > button img {
+	.search-bar>button img {
 		width: 2.5rem;
 		height: 2rem;
 	}
@@ -384,7 +390,7 @@ body.dark .filters-actions button {
 		height: 1.7rem;
 	}
 
-	
+
 }
 
 
@@ -393,7 +399,7 @@ body.dark .filters-actions button {
 -------------------------------------------------- */
 
 @media (max-width: 850px) {
-	
+
 
 	.search-bar {
 		justify-content: space-between;
@@ -431,14 +437,14 @@ body.dark .filters-actions button {
 	}
 
 	/* Bouton Filtres compact : on garde seulement l'icône */
-	.search-bar > button {
-		padding:1rem 0.5rem;
+	.search-bar>button {
+		padding: 1rem 0.5rem;
 		gap: 0;
 		border-radius: 1.5rem;
 		font-size: 0;
 	}
 
-	.search-bar > button img {
+	.search-bar>button img {
 		width: 1.8rem;
 		height: 1.8rem;
 	}
@@ -464,16 +470,16 @@ body.dark .filters-actions button {
 
 
 	.filters-header button {
-		padding:0.2rem 0.5rem;
+		padding: 0.2rem 0.5rem;
 	}
 
-	#filters > div > label,
+	#filters>div>label,
 	#filters legend {
 		width: auto;
 		font-size: 1rem;
 	}
 
-	#filters > div select {
+	#filters>div select {
 		flex: 1;
 		width: auto;
 		min-width: 0;
@@ -482,14 +488,14 @@ body.dark .filters-actions button {
 	/* Boutons Appliquer / Effacer empilés */
 	#filters .filters-actions {
 		flex-direction: column;
-		
+
 	}
 
 	.filters-actions button,
 	.filters-actions a {
 		width: 100%;
 		box-sizing: border-box;
-		padding:1rem;
+		padding: 1rem;
 		font-size: 1rem;
 	}
 }

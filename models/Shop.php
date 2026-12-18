@@ -71,7 +71,8 @@ class Shop extends CRUD
     public function getAllWithDetails(
         string $search = '',
         string $cityId = '',
-        string $sort = 'name'
+        string $sort = 'name',
+        array $categories = []
     ): array {
         $sql = "
             SELECT " . self::COLONNES . "
@@ -102,6 +103,24 @@ class Shop extends CRUD
         if ($cityId !== '' && ctype_digit((string) $cityId)) {
             $sql .= " AND s.city_id = :city_id";
             $params['city_id'] = (int) $cityId;
+        }
+
+        // Filtre par catégorie.
+        if (!empty($categories)) {
+            $marqueurs = [];
+
+            foreach ($categories as $index => $category) {
+                $marqueur = ':category_' . $index;
+                $marqueurs[] = $marqueur;
+                $params[$marqueur] = $category;
+            }
+
+            $sql .= "
+            AND s.id IN (
+            SELECT shop_id
+            FROM shop_categories
+            WHERE category IN (" . implode(', ', $marqueurs) . ")
+        )";
         }
 
         // Tri sécurisé.
@@ -284,9 +303,9 @@ class Shop extends CRUD
         return $shops;
     }
 
-public function getOwnedByUserId(int $userId): array
-{
-    $sql = "
+    public function getOwnedByUserId(int $userId): array
+    {
+        $sql = "
         SELECT
             s.*,
             c.name AS city_name,
@@ -322,36 +341,66 @@ public function getOwnedByUserId(int $userId): array
         WHERE s.owner_id = :owner_id
 
         ORDER BY s.name ASC
-    ";
+        ";
 
-    $stmt = $this->prepare($sql);
-    $stmt->execute(['owner_id' => $userId]);
+        $stmt = $this->prepare($sql);
+        $stmt->execute(['owner_id' => $userId]);
 
-    $shops = $stmt->fetchAll();
+        $shops = $stmt->fetchAll();
 
-    // Récupérer les catégories de chaque crèmerie
-    foreach ($shops as &$shop) {
+        // Récupérer les catégories de chaque crèmerie
+        foreach ($shops as &$shop) {
 
-        $categorySql = "
+            $categorySql = "
             SELECT category
             FROM shop_categories
             WHERE shop_id = :shop_id
             ORDER BY category ASC
         ";
 
-        $categoryStmt = $this->prepare($categorySql);
+            $categoryStmt = $this->prepare($categorySql);
 
-        $categoryStmt->execute([
-            'shop_id' => $shop['id']
-        ]);
+            $categoryStmt->execute([
+                'shop_id' => $shop['id']
+            ]);
 
-        $shop['categories'] = $categoryStmt->fetchAll(
-            \PDO::FETCH_COLUMN
-        );
+            $shop['categories'] = $categoryStmt->fetchAll(
+                \PDO::FETCH_COLUMN
+            );
+        }
+
+        unset($shop);
+
+        return $shops;
     }
 
-    unset($shop);
 
-    return $shops;
-}
+    /**
+     * Met à jour les catégories d'une crèmerie.
+     */
+    public function updateCategories(int $shopId, array $categories): void
+    {
+        // Supprimer les anciennes catégories.
+        $stmt = $this->prepare("
+        DELETE FROM shop_categories
+        WHERE shop_id = :shop_id
+    ");
+
+        $stmt->execute([
+            'shop_id' => $shopId
+        ]);
+
+        // Ajouter les nouvelles catégories.
+        foreach ($categories as $category) {
+            $stmt = $this->prepare("
+            INSERT INTO shop_categories (shop_id, category)
+            VALUES (:shop_id, :category)
+        ");
+
+            $stmt->execute([
+                'shop_id' => $shopId,
+                'category' => $category
+            ]);
+        }
+    }
 }
